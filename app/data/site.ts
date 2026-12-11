@@ -139,9 +139,6 @@ export const ROOMS: readonly Room[] = [
 export const LOWEST_RATE = Math.min(...ROOMS.map((r) => r.price));
 export const HIGHEST_RATE = Math.max(...ROOMS.map((r) => r.price));
 
-export const UBER_EATS_URL =
-  "https://www.ubereats.com/ca/store/clavet-cafe/ix58d4UHWsOkSSFudODHjg";
-
 export const CAFE_MENU_PDF = "/pdfs/2025-10-30-clavet-cafe-menu.pdf";
 
 /** Formats a rate the same way everywhere: `$89.99`. */

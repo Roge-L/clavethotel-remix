@@ -147,7 +147,7 @@ export function cafeBusiness() {
     "@id": CAFE_ID,
     name: "Clavet Cafe",
     description:
-      "Chinese and Western comfort food in Clavet, Saskatchewan — dried ribs, chow mein, burgers and daily specials. Dine in or order delivery.",
+      "Chinese and Western comfort food in Clavet, Saskatchewan — dried ribs, chow mein, burgers and daily specials. Dine in.",
     url: `${SITE_URL}/dining`,
     telephone: BUSINESS.telephone,
     servesCuisine: ["Chinese", "Canadian", "Western"],

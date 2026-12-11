@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, NavLink } from "react-router";
 import { Menu, Phone, X } from "lucide-react";
-import { BUTTON, InnSign } from "~/components/theme";
+import { BUTTON, Wordmark } from "~/components/theme";
 import { BUSINESS } from "~/data/site";
 
 const NAV_LINKS = [
@@ -21,7 +21,7 @@ export default function Navigation() {
         to={link.path}
         onClick={() => setIsOpen(false)}
         className={({ isActive }) =>
-          `${className} font-bold hover:text-wheat ${
+          `${className} font-semibold hover:text-wheat ${
             isActive ? "text-wheat" : "text-white"
           }`
         }
@@ -35,7 +35,7 @@ export default function Navigation() {
       <nav aria-label="Main" className="mx-auto max-w-6xl">
         <div className="flex items-center justify-between gap-6 py-3">
           <Link to="/" onClick={() => setIsOpen(false)}>
-            <InnSign size="text-lg md:text-xl" />
+            <Wordmark />
           </Link>
 
           <div className="hidden items-center gap-7 md:flex">

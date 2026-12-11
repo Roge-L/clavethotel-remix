@@ -65,7 +65,7 @@ export default function Book() {
                     <p>
                       {room.beds}. Sleeps {room.occupancy}.
                     </p>
-                    <p className="mt-1 font-bold text-barn">
+                    <p className="mt-1 font-semibold">
                       From {formatRate(room.price)} a night + tax
                     </p>
                   </div>

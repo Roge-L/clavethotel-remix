@@ -23,7 +23,7 @@ import "./tailwind.css";
 export { ErrorBoundary };
 
 export const links: LinksFunction = () => [
-  ...["bevan", "libre-franklin", "yellowtail"].map(
+  ...["fraunces", "libre-franklin"].map(
     (font) =>
       ({
         rel: "preload",
@@ -73,7 +73,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content="#2e1a0f" />
+        <meta name="theme-color" content="#2b211a" />
         <meta name="author" content={BUSINESS.name} />
         <meta name="geo.region" content="CA-SK" />
         <meta name="geo.placename" content={BUSINESS.address.locality} />

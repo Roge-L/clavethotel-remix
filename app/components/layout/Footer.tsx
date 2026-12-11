@@ -19,7 +19,7 @@ export function Footer() {
       <div className="mx-auto max-w-6xl px-4 py-16">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-3">
           <div className="space-y-4">
-            <h2 className="mb-6 font-display text-2xl text-wheat">Hours</h2>
+            <h2 className="mb-6 font-display text-xl text-wheat">Hours</h2>
             <div className="space-y-6 text-wheat-pale">
               <div>
                 <p className="mb-2 font-bold text-white">Front Desk &amp; Bar</p>
@@ -52,7 +52,7 @@ export function Footer() {
           </div>
 
           <div className="space-y-4">
-            <h2 className="mb-6 font-display text-2xl text-wheat">Contact</h2>
+            <h2 className="mb-6 font-display text-xl text-wheat">Contact</h2>
             <div className="space-y-6 text-wheat-pale">
               <address className="not-italic">
                 <p>{BUSINESS.name}</p>
@@ -85,7 +85,7 @@ export function Footer() {
 
           <div className="space-y-8">
             <div>
-              <h2 className="mb-6 font-display text-2xl text-wheat">
+              <h2 className="mb-6 font-display text-xl text-wheat">
                 Quick Links
               </h2>
               <nav aria-label="Footer">
@@ -105,7 +105,7 @@ export function Footer() {
             </div>
 
             <div>
-              <h2 className="mb-6 font-display text-2xl text-wheat">Follow Us</h2>
+              <h2 className="mb-6 font-display text-xl text-wheat">Follow Us</h2>
               <div className="flex gap-6">
                 <a
                   href="https://www.facebook.com/ClavetBar"

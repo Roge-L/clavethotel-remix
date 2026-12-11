@@ -59,7 +59,7 @@ export default function Events() {
                 width={1280}
                 height={852}
                 loading="lazy"
-                className={`w-full rounded border-4 border-timber ${
+                className={`w-full rounded ${
                   index % 2 ? "md:order-last" : ""
                 }`}
               />
@@ -72,7 +72,7 @@ export default function Events() {
         </div>
       </section>
 
-      <section className="bg-prairie px-4 py-12 text-white md:py-20">
+      <section className="bg-white px-4 py-12 md:py-20">
         <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-2 md:items-center">
           <div>
             <h2 className={H2}>Book an Event</h2>
@@ -82,7 +82,7 @@ export default function Events() {
               visit special. Open during good weather, our patio offers a
               relaxing spot to unwind.
             </p>
-            <a href={`tel:${BUSINESS.telephone}`} className={BUTTON.yellow}>
+            <a href={`tel:${BUSINESS.telephone}`} className={BUTTON.red}>
               Call to Reserve: {BUSINESS.telephoneDisplay}
             </a>
           </div>
@@ -92,7 +92,7 @@ export default function Events() {
             width={1280}
             height={851}
             loading="lazy"
-            className="w-full rounded border-4 border-wheat-pale"
+            className="w-full rounded"
           />
         </div>
       </section>

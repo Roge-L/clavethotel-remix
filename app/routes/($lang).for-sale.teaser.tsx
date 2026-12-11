@@ -71,7 +71,7 @@ export default function Teaser() {
           </div>
           <p className="shrink-0 sm:text-right">
             {t.price.label}
-            <span className="block text-3xl font-bold text-wheat">
+            <span className="block font-display text-3xl text-wheat">
               {t.price.amount}
             </span>
           </p>
@@ -83,10 +83,10 @@ export default function Teaser() {
               {t.numbers.items.map((item) => (
                 <div
                   key={item.label}
-                  className="flex flex-col-reverse justify-end border-t-4 border-wheat pt-2"
+                  className="flex flex-col-reverse justify-end border-t border-wheat pt-2"
                 >
                   <dt className="text-sm">{item.label}</dt>
-                  <dd className="text-2xl font-bold text-prairie">
+                  <dd className="font-display text-2xl text-prairie">
                     {item.value}
                   </dd>
                 </div>
@@ -120,7 +120,7 @@ export default function Teaser() {
           <div className="grid gap-6 sm:grid-cols-2">
             <section>
               <h2 className={H2}>{t.upgrades.heading}</h2>
-              <ul className="mt-2 list-disc space-y-1 pl-5 marker:text-barn">
+              <ul className="mt-2 list-disc space-y-1 pl-5 marker:text-wheat">
                 {t.upgrades.items.map((item) => (
                   <li key={item}>{item}</li>
                 ))}

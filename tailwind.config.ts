@@ -11,15 +11,16 @@ export default {
       backdropBrightness: {
         65: "0.65",
       },
-      // The painted-sign theme.
+      // A quiet prairie palette.
       colors: {
-        barn: { DEFAULT: "#b3271e", dark: "#8f1d16" },
-        wheat: { DEFAULT: "#f4bd3a", pale: "#fdf6e7" },
-        prairie: { DEFAULT: "#1d4f91", dark: "#163d70" },
-        timber: { DEFAULT: "#2e1a0f", soft: "#5d4432" },
+        barn: { DEFAULT: "#8c2f26", dark: "#74261f" },
+        wheat: { DEFAULT: "#d9b878", pale: "#faf6ee" },
+        prairie: { DEFAULT: "#2f4a63", dark: "#253b50" },
+        timber: { DEFAULT: "#2b211a", soft: "#6b5d50" },
       },
       backgroundImage: {
-        wood: "url('/theme/wood.webp')",
+        // The dark wash keeps the grain in the background.
+        wood: "linear-gradient(rgb(38 28 22 / 0.72), rgb(38 28 22 / 0.72)), url('/theme/wood.webp')",
       },
       fontFamily: {
         sans: [
@@ -33,13 +34,12 @@ export default {
           '"Noto Color Emoji"',
         ],
         display: [
-          "Bevan",
+          "Fraunces",
           '"PingFang SC"',
           '"Microsoft YaHei"',
           '"Noto Sans SC"',
           "serif",
         ],
-        script: ["Yellowtail", "cursive"],
       },
       keyframes: {
         fadeIn: {

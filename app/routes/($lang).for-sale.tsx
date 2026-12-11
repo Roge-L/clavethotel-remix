@@ -5,7 +5,7 @@ import {
   useLocation,
 } from "react-router";
 import type { LoaderFunctionArgs } from "react-router";
-import { InnSign } from "~/components/theme";
+import { Wordmark } from "~/components/theme";
 import { LanguageSwitch } from "~/for-sale/components/LanguageSwitch";
 import {
   DEFAULT_LANG,
@@ -48,7 +48,7 @@ export default function ForSaleLayout() {
           <Link
             to={salePath(lang)}
           >
-            <InnSign size="text-lg md:text-xl" />
+            <Wordmark />
           </Link>
           <LanguageSwitch lang={lang} page={page} />
         </div>

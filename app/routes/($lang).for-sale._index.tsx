@@ -73,13 +73,7 @@ export async function action({ request, context }: ActionFunctionArgs) {
   return thankYou;
 }
 
-const STREAM_COLOURS = {
-  bar: "bg-barn text-white",
-  motel: "bg-prairie text-white",
-  liquor: "bg-wheat text-timber",
-};
-
-/** Painted pictures until there are new photos to show here. */
+/** Drawings until there are new photos to show here. */
 const STREAM_ART = {
   bar: "/theme/bar.webp",
   motel: "/theme/rooms.webp",
@@ -98,7 +92,7 @@ export default function ForSale() {
       <section className="bg-timber bg-wood px-4 pb-10 pt-4 text-white md:pb-16 md:pt-8">
         <div className="mx-auto grid max-w-5xl gap-8 md:grid-cols-2 md:items-center">
           <div>
-            <p className="inline-block -rotate-2 rounded bg-barn px-3 py-1 text-lg font-bold">
+            <p className="inline-block rounded bg-barn px-3 py-1 text-lg font-bold">
               {t.forSale}
             </p>
             <h1 className="mt-4 text-balance break-keep font-display text-4xl leading-tight md:text-5xl md:leading-tight">
@@ -107,7 +101,7 @@ export default function ForSale() {
             <p className="mt-4 text-lg leading-relaxed">{t.hero.intro}</p>
             <p className="mt-6">
               <span className="block">{t.price.label}</span>
-              <span className="block text-4xl font-bold text-wheat">
+              <span className="block font-display text-4xl text-wheat">
                 {t.price.amount}
               </span>
               <span className="mt-1 block">{t.price.financing}</span>
@@ -115,7 +109,7 @@ export default function ForSale() {
             <a
               id="hero-cta"
               href={`#${FORM_ID}`}
-              className="mt-6 flex min-h-14 items-center justify-center rounded-md bg-wheat px-6 py-3 text-center text-lg font-bold text-timber hover:brightness-105 md:inline-flex"
+              className="mt-6 flex min-h-14 items-center justify-center rounded-md bg-wheat px-6 py-3 text-center text-lg font-semibold text-timber hover:brightness-105 md:inline-flex"
             >
               {t.cta}
             </a>
@@ -128,7 +122,7 @@ export default function ForSale() {
             width={1140}
             height={641}
             fetchPriority="high"
-            className="w-full rounded border-4 border-wheat-pale"
+            className="w-full rounded"
           />
         </div>
       </section>
@@ -141,10 +135,10 @@ export default function ForSale() {
             {t.numbers.items.map((item) => (
               <div
                 key={item.label}
-                className="flex flex-col-reverse justify-end border-t-4 border-wheat pt-3"
+                className="flex flex-col-reverse justify-end border-t border-wheat pt-3"
               >
                 <dt className="text-lg">{item.label}</dt>
-                <dd className="text-4xl font-bold text-prairie">
+                <dd className="font-display text-4xl text-prairie">
                   {item.value}
                 </dd>
               </div>
@@ -165,12 +159,10 @@ export default function ForSale() {
             {t.streams.items.map((item) => (
               <li
                 key={item.id}
-                className="overflow-hidden rounded-md border border-timber/15 bg-wheat-pale"
+                className="overflow-hidden rounded-md border border-timber/10"
               >
                 <h3
-                  className={`px-4 py-3 font-display text-2xl ${
-                    STREAM_COLOURS[item.id]
-                  }`}
+                  className="px-4 pt-5 text-center font-display text-2xl"
                 >
                   {item.name}
                 </h3>
@@ -182,7 +174,7 @@ export default function ForSale() {
                   loading="lazy"
                   className="w-full"
                 />
-                <p className="p-4 text-lg">{item.detail}</p>
+                <p className="px-5 pb-6 text-center text-lg">{item.detail}</p>
               </li>
             ))}
           </ul>
@@ -213,7 +205,7 @@ export default function ForSale() {
         <div className="mx-auto grid max-w-5xl gap-10 md:grid-cols-2">
           <div>
             <h2 className={H2}>{t.upgrades.heading}</h2>
-            <ul className="mt-6 list-disc space-y-2 pl-5 text-lg marker:text-barn">
+            <ul className="mt-6 list-disc space-y-2 pl-5 text-lg marker:text-wheat">
               {t.upgrades.items.map((item) => (
                 <li key={item}>{item}</li>
               ))}
@@ -228,7 +220,7 @@ export default function ForSale() {
               width={960}
               height={540}
               loading="lazy"
-              className="w-full rounded border-4 border-timber"
+              className="w-full rounded"
             />
           </div>
         </div>

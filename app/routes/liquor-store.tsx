@@ -22,8 +22,8 @@ export default function LiquorStore() {
     <PageHero
       title="Liquor Store"
       intro={`At ${BUSINESS.name}, ${BUSINESS.address.street}, ${BUSINESS.address.locality}. Open Monday to Saturday, 11:00 to 23:00.`}
-      image="/theme/liquor.webp"
-      imageAlt=""
+      image="/sale/exterior-1140.webp"
+      imageAlt="The liquor store at Clavet Motor Inn"
     >
       <a
         href={`https://www.google.com/maps/search/?api=1&query=${BUSINESS.geo.latitude},${BUSINESS.geo.longitude}`}

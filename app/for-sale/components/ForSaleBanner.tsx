@@ -6,11 +6,11 @@ export function ForSaleBanner() {
   return (
     <aside
       aria-label="Business for sale"
-      className="flex flex-wrap items-center justify-center gap-x-4 bg-wheat px-2 py-1 text-sm text-timber sm:gap-x-6 sm:text-base"
+      className="flex flex-wrap items-center justify-center gap-x-4 border-b border-white/15 bg-timber px-2 py-1 text-sm text-wheat sm:gap-x-6 sm:text-base"
     >
       <Link
         to={salePath("en")}
-        className="inline-flex min-h-11 items-center font-semibold hover:underline"
+        className="inline-flex min-h-11 items-center hover:underline"
       >
         This business is for sale. See details
       </Link>
@@ -21,7 +21,7 @@ export function ForSaleBanner() {
             key={lang}
             to={salePath(lang)}
             lang={t.htmlLang}
-            className="inline-flex min-h-11 items-center font-semibold hover:underline"
+            className="inline-flex min-h-11 items-center hover:underline"
           >
             {t.forSale}
           </Link>

@@ -2,11 +2,10 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Bevan only has one weight. Covering 400 to 700 stops browsers faking a bold. */
 @font-face {
-  font-family: "Bevan";
-  src: url("/fonts/bevan.woff2") format("woff2");
-  font-weight: 400 700;
+  font-family: "Fraunces";
+  src: url("/fonts/fraunces.woff2") format("woff2");
+  font-weight: 400 600;
   font-display: swap;
 }
 
@@ -17,17 +16,16 @@
   font-display: swap;
 }
 
-@font-face {
-  font-family: "Yellowtail";
-  src: url("/fonts/yellowtail.woff2") format("woff2");
-  font-display: swap;
-}
-
-/* Bold for the Chinese fonts that headings fall back to. */
 .font-display {
-  font-weight: 700;
+  font-weight: 500;
+  letter-spacing: -0.01em;
 }
 
+/* Chinese headings need more weight to stand out. */
+:lang(zh) .font-display {
+  font-weight: 600;
+  letter-spacing: 0;
+}
 
 :root {
   color-scheme: light;
@@ -56,5 +54,7 @@ body {
 }
 
 .bg-wood {
-  background-size: 1100px auto;
+  background-size:
+    auto,
+    1100px auto;
 }

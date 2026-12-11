@@ -1,6 +1,6 @@
 import type { LinksFunction, MetaFunction } from "react-router";
 import { Link } from "react-router";
-import { BUTTON, H2, InnSign } from "~/components/theme";
+import { BUTTON, H2 } from "~/components/theme";
 import { BUSINESS, LOWEST_RATE, ROOMS, formatRate } from "~/data/site";
 import { buildMeta } from "~/lib/seo";
 
@@ -34,21 +34,18 @@ const DOORS = [
     name: "Rooms",
     detail: `Clean rooms from ${formatRate(LOWEST_RATE)} a night`,
     art: "/theme/rooms.webp",
-    colour: "bg-prairie text-white",
   },
   {
     to: "/events",
     name: "Bar",
     detail: "Cold drinks, pool, VLTs and a patio",
     art: "/theme/bar.webp",
-    colour: "bg-barn text-white",
   },
   {
     to: "/liquor-store",
     name: "Liquor Store",
     detail: "On site, open Monday to Saturday",
     art: "/theme/liquor.webp",
-    colour: "bg-wheat text-timber",
   },
 ];
 
@@ -56,7 +53,7 @@ export default function Index() {
   return (
     <>
       {/* Hero */}
-      <section className="relative flex min-h-[34rem] flex-col items-center justify-center gap-8 overflow-hidden px-4 py-12 md:min-h-[42rem]">
+      <section className="relative flex min-h-[34rem] flex-col items-center justify-center overflow-hidden px-4 pb-32 pt-12 md:min-h-[42rem]">
         <img
           src="/theme/prairie-1800.webp"
           srcSet="/theme/prairie-900.webp 900w, /theme/prairie-1800.webp 1800w"
@@ -67,38 +64,46 @@ export default function Index() {
           fetchPriority="high"
           className="absolute inset-0 h-full w-full object-cover object-bottom"
         />
-        <h1 className="relative drop-shadow-lg">
-          <InnSign size="text-[2.6rem] md:text-7xl" />
-        </h1>
-        <p className="relative rounded bg-timber px-4 py-2 text-center text-lg font-bold text-white">
-          {BUSINESS.tagline}, 15 minutes from Saskatoon
-        </p>
-        <a href={`tel:${BUSINESS.telephone}`} className={`relative text-lg ${BUTTON.red}`}>
-          Call to book {BUSINESS.telephoneDisplay}
-        </a>
+        <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-black/25 to-transparent" />
+        <div className="relative text-center text-white">
+          <h1 className="font-display text-[2.6rem] leading-tight md:text-7xl">
+            {BUSINESS.name}
+          </h1>
+          <p className="mt-3 text-lg md:text-xl">
+            {BUSINESS.tagline}, 15 minutes from Saskatoon
+          </p>
+          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+            <a href={`tel:${BUSINESS.telephone}`} className={BUTTON.yellow}>
+              Call to book {BUSINESS.telephoneDisplay}
+            </a>
+            <Link to="/book" className={BUTTON.outline}>
+              See rooms and rates
+            </Link>
+          </div>
+        </div>
       </section>
 
       {/* Three doors */}
-      <section className="bg-timber bg-wood px-4 py-12 md:py-16">
+      <section className="px-4 pt-12 md:pt-16">
         <ul className="mx-auto grid max-w-6xl gap-6 md:grid-cols-3">
           {DOORS.map((door) => (
             <li key={door.to}>
               <Link
                 to={door.to}
-                className={`block h-full overflow-hidden rounded-md border-4 border-wheat-pale ${door.colour}`}
+                className="block h-full overflow-hidden rounded-md border border-timber/10 bg-white text-center hover:border-wheat"
               >
                 <img
                   src={door.art}
                   alt=""
                   width={800}
                   height={560}
-                  className="w-full"
+                  className="mx-auto w-3/5 md:w-full"
                 />
-                <span className="block p-5">
-                  <span className="block font-display text-3xl">
+                <span className="block px-5 pb-8">
+                  <span className="block font-display text-2xl">
                     {door.name}
                   </span>
-                  <span className="mt-1 block text-lg">{door.detail}</span>
+                  <span className="mt-1 block text-timber-soft">{door.detail}</span>
                 </span>
               </Link>
             </li>
@@ -119,7 +124,7 @@ export default function Index() {
               rates. Join us at our café and bar to experience true
               Saskatchewan hospitality.
             </p>
-            <ul className="mt-6 list-disc space-y-1 pl-5 text-lg marker:text-barn">
+            <ul className="mt-6 list-disc space-y-1 pl-5 text-lg marker:text-wheat">
               <li>Free high-speed WiFi in every room</li>
               <li>15 minutes from Saskatoon on Highway 16</li>
               <li>Chinese and Western café on site</li>
@@ -131,7 +136,7 @@ export default function Index() {
             width={1920}
             height={1440}
             loading="lazy"
-            className="w-full rounded border-4 border-timber"
+            className="w-full rounded"
           />
         </div>
       </section>
@@ -163,7 +168,7 @@ export default function Index() {
                     <span className="mt-1 block">
                       {room.beds}. Sleeps {room.occupancy}.
                     </span>
-                    <span className="mt-2 block font-bold text-barn">
+                    <span className="mt-2 block font-semibold">
                       From {formatRate(room.price)}
                     </span>
                   </span>
