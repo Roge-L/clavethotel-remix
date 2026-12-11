@@ -3,8 +3,10 @@ import { BUSINESS, CAFE_HOURS, INN_HOURS } from "~/data/site";
 
 const QUICK_LINKS = [
   { to: "/book", label: "Rooms & Rates" },
-  { to: "/dining", label: "Café & Bar" },
-  { to: "/events", label: "Events" },
+  { to: "/events", label: "Bar & Events" },
+  { to: "/liquor-store", label: "Liquor Store" },
+  { to: "/dining", label: "Café" },
+  { to: "/for-sale", label: "This business is for sale" },
 ];
 
 function range(days: readonly string[]) {
@@ -13,45 +15,45 @@ function range(days: readonly string[]) {
 
 export function Footer() {
   return (
-    <footer className="bg-slate-900 font-sans text-white">
+    <footer className="bg-timber text-white">
       <div className="mx-auto max-w-6xl px-4 py-16">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-3">
           <div className="space-y-4">
-            <h2 className="mb-6 font-serif text-xl font-normal">Hours</h2>
-            <div className="space-y-6 text-gray-300">
+            <h2 className="mb-6 font-display text-2xl text-wheat">Hours</h2>
+            <div className="space-y-6 text-wheat-pale">
               <div>
-                <p className="mb-2 font-medium text-white">Front Desk &amp; Bar</p>
+                <p className="mb-2 font-bold text-white">Front Desk &amp; Bar</p>
                 {INN_HOURS.map((h) => (
                   <p key={`inn-${h.opens}`}>
                     {range(h.days)}: {h.opens}-{h.closes}
                   </p>
                 ))}
-                <p className="text-gray-400">Sunday: Closed</p>
+                <p className="text-wheat-pale/80">Sunday: Closed</p>
               </div>
               <div>
-                <p className="mb-2 font-medium text-white">Clavet Café</p>
+                <p className="mb-2 font-bold text-white">Clavet Café</p>
                 {CAFE_HOURS.map((h) => (
                   <p key={`cafe-${h.opens}`}>
                     {range(h.days)}: {h.opens}-{h.closes}
                   </p>
                 ))}
-                <p className="text-gray-400">Weekends: Closed</p>
+                <p className="text-wheat-pale/80">Weekends: Closed</p>
               </div>
               <div>
-                <p className="mb-2 font-medium text-white">Liquor Store</p>
+                <p className="mb-2 font-bold text-white">Liquor Store</p>
                 {INN_HOURS.map((h) => (
                   <p key={`liquor-${h.opens}`}>
                     {range(h.days)}: {h.opens}-{h.closes}
                   </p>
                 ))}
-                <p className="text-gray-400">Sunday: Closed</p>
+                <p className="text-wheat-pale/80">Sunday: Closed</p>
               </div>
             </div>
           </div>
 
           <div className="space-y-4">
-            <h2 className="mb-6 font-serif text-xl font-normal">Contact</h2>
-            <div className="space-y-6 text-gray-300">
+            <h2 className="mb-6 font-display text-2xl text-wheat">Contact</h2>
+            <div className="space-y-6 text-wheat-pale">
               <address className="not-italic">
                 <p>{BUSINESS.name}</p>
                 <p>{BUSINESS.address.street}</p>
@@ -83,11 +85,11 @@ export function Footer() {
 
           <div className="space-y-8">
             <div>
-              <h2 className="mb-6 font-serif text-xl font-normal">
+              <h2 className="mb-6 font-display text-2xl text-wheat">
                 Quick Links
               </h2>
               <nav aria-label="Footer">
-                <ul className="space-y-2 text-gray-300">
+                <ul className="space-y-2 text-wheat-pale">
                   {QUICK_LINKS.map((link) => (
                     <li key={link.to}>
                       <Link
@@ -103,13 +105,13 @@ export function Footer() {
             </div>
 
             <div>
-              <h2 className="mb-6 font-serif text-xl font-normal">Follow Us</h2>
+              <h2 className="mb-6 font-display text-2xl text-wheat">Follow Us</h2>
               <div className="flex gap-6">
                 <a
                   href="https://www.facebook.com/ClavetBar"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-gray-400 transition-colors hover:text-white"
+                  className="text-wheat-pale/80 transition-colors hover:text-white"
                   aria-label="Clavet Motor Inn on Facebook"
                 >
                   <svg
@@ -125,7 +127,7 @@ export function Footer() {
                   href="https://www.instagram.com/clavetmotorinn/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-gray-400 transition-colors hover:text-white"
+                  className="text-wheat-pale/80 transition-colors hover:text-white"
                   aria-label="Clavet Motor Inn on Instagram"
                 >
                   <svg
@@ -146,7 +148,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 border-t border-gray-800 pt-12 text-center text-sm text-gray-400">
+        <div className="mt-12 border-t border-white/20 pt-12 text-center text-sm text-wheat-pale/80">
           <p>
             © {new Date().getFullYear()} {BUSINESS.name}. All rights reserved.
           </p>

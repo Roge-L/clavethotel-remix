@@ -11,7 +11,7 @@ export default {
       backdropBrightness: {
         65: "0.65",
       },
-      // The sale pages (app/for-sale).
+      // The painted-sign theme.
       colors: {
         barn: { DEFAULT: "#b3271e", dark: "#8f1d16" },
         wheat: { DEFAULT: "#f4bd3a", pale: "#fdf6e7" },
@@ -19,11 +19,11 @@ export default {
         timber: { DEFAULT: "#2e1a0f", soft: "#5d4432" },
       },
       backgroundImage: {
-        wood: "url('/sale/wood.webp')",
+        wood: "url('/theme/wood.webp')",
       },
       fontFamily: {
         sans: [
-          '"Inter"',
+          '"Libre Franklin"',
           "ui-sans-serif",
           "system-ui",
           "sans-serif",
@@ -32,7 +32,14 @@ export default {
           '"Segoe UI Symbol"',
           '"Noto Color Emoji"',
         ],
-        serif: ["Playfair Display"],
+        display: [
+          "Bevan",
+          '"PingFang SC"',
+          '"Microsoft YaHei"',
+          '"Noto Sans SC"',
+          "serif",
+        ],
+        script: ["Yellowtail", "cursive"],
       },
       keyframes: {
         fadeIn: {

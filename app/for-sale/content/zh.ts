@@ -53,11 +53,6 @@ export const zh: SaleContent = {
       { id: "motel", name: "汽车旅馆", detail: "10 间以上客房，提供完整的住宿服务。" },
       { id: "liquor", name: "酒类商店", detail: "约 2 年前新建。" },
     ],
-    photoAlts: {
-      bar: "酒吧里的台球桌",
-      motel: "换了新床和新家具的客房",
-      liquor: "酒类商店",
-    },
   },
   deal: {
     heading: "买下生意，租用场地",
@@ -85,8 +80,8 @@ export const zh: SaleContent = {
       "酒吧洗手间正在陆续翻新",
       "近几年陆续更新水电等设施",
     ],
-    photoAlt: "酒吧的新地板",
   },
+  barPhotoAlt: "酒吧里的台球桌",
   location: {
     heading: "位置",
     detail:

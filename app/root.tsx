@@ -9,6 +9,7 @@ import {
 } from "react-router";
 import type { LinksFunction, MetaFunction } from "react-router";
 import { Footer } from "~/components/layout/Footer";
+import { CallBar } from "~/components/layout/CallBar";
 import Navigation from "~/components/layout/Navigation";
 import ErrorBoundary from "~/components/ErrorBoundary";
 import { BUSINESS } from "~/data/site";
@@ -22,19 +23,17 @@ import "./tailwind.css";
 export { ErrorBoundary };
 
 export const links: LinksFunction = () => [
-  { rel: "preconnect", href: "https://fonts.googleapis.com" },
-  {
-    rel: "preconnect",
-    href: "https://fonts.gstatic.com",
-    crossOrigin: "anonymous",
-  },
-  {
-    // Both families in one request. Playfair Display backs `font-serif`, which
-    // the headings rely on; it was previously declared in CSS but never loaded.
-    rel: "stylesheet",
-    href: "https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap",
-  },
-  { rel: "icon", href: "/favicon.ico", sizes: "any" },
+  ...["bevan", "libre-franklin", "yellowtail"].map(
+    (font) =>
+      ({
+        rel: "preload",
+        as: "font",
+        href: `/fonts/${font}.woff2`,
+        type: "font/woff2",
+        crossOrigin: "anonymous",
+      }) as const
+  ),
+  { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
   { rel: "manifest", href: "/site.webmanifest" },
 ];
 
@@ -74,7 +73,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content="#0f172a" />
+        <meta name="theme-color" content="#2e1a0f" />
         <meta name="author" content={BUSINESS.name} />
         <meta name="geo.region" content="CA-SK" />
         <meta name="geo.placename" content={BUSINESS.address.locality} />
@@ -108,10 +107,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
             </a>
             {isHomePage ? <ForSaleBanner /> : null}
             <Navigation />
-            <main id="main" className={isHomePage ? "" : "pt-20"}>
+            <main id="main">
               {children}
             </main>
             <Footer />
+            <CallBar />
           </>
         )}
         <ScrollRestoration />

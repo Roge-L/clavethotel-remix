@@ -34,7 +34,7 @@ export const meta: MetaFunction = ({ location }) => {
   });
 };
 
-const H2 = "font-serif text-xl font-bold";
+const H2 = "font-display text-xl";
 
 export default function Teaser() {
   const { lang, t } = useSale();
@@ -64,7 +64,7 @@ export default function Teaser() {
             <p className="inline-block rounded bg-barn px-2 py-0.5 font-bold">
               {t.forSale}
             </p>
-            <h1 className="mt-2 text-balance font-serif text-3xl font-bold leading-tight">
+            <h1 className="mt-2 text-balance font-display text-3xl leading-tight">
               {t.hero.heading}
             </h1>
             <p className="mt-1">{t.location.detail}</p>

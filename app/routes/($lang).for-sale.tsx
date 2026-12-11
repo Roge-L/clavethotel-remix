@@ -5,7 +5,7 @@ import {
   useLocation,
 } from "react-router";
 import type { LoaderFunctionArgs } from "react-router";
-import { BUSINESS } from "~/data/site";
+import { InnSign } from "~/components/theme";
 import { LanguageSwitch } from "~/for-sale/components/LanguageSwitch";
 import {
   DEFAULT_LANG,
@@ -47,9 +47,8 @@ export default function ForSaleLayout() {
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 py-3">
           <Link
             to={salePath(lang)}
-            className="font-serif text-lg font-bold leading-tight text-white sm:text-2xl"
           >
-            {BUSINESS.name}
+            <InnSign size="text-lg md:text-xl" />
           </Link>
           <LanguageSwitch lang={lang} page={page} />
         </div>

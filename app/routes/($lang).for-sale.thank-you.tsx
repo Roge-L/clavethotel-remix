@@ -26,7 +26,7 @@ export default function ThankYou() {
   const { lang, t } = useSale();
   return (
     <section className="mx-auto max-w-2xl px-4 py-16">
-      <h1 className="font-serif text-4xl font-bold leading-tight">
+      <h1 className="font-display text-4xl leading-tight">
         {t.thanks.heading}
       </h1>
       <p className="mt-4 text-lg">{t.thanks.body}</p>

@@ -61,11 +61,6 @@ export const en: SaleContent = {
         detail: "Built about 2 years ago.",
       },
     ],
-    photoAlts: {
-      bar: "The pool table in the bar",
-      motel: "A motel room with a new bed and furniture",
-      liquor: "The liquor store",
-    },
   },
   deal: {
     heading: "You buy the business. You lease the building.",
@@ -94,8 +89,8 @@ export const en: SaleContent = {
       "Ongoing upgrades to the bar washrooms",
       "Ongoing upgrades to the utilities over the last few years",
     ],
-    photoAlt: "The new flooring in the bar",
   },
+  barPhotoAlt: "The pool table in the bar",
   location: {
     heading: "Where it is",
     detail:

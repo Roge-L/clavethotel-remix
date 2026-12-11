@@ -5,6 +5,10 @@
 }
 
 @media print {
+  body {
+    background: white;
+  }
+
   .teaser-sheet {
     width: 8.5in;
     /* A hair under 11in: rounding must not push a blank second page. */

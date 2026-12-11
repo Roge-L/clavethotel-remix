@@ -37,8 +37,8 @@ Chinese is the same under `/zh`. They have their own header and footer.
 
 - **Text:** `app/for-sale/content/`, one file per language. To add a language,
   add a file and list it in `index.ts`.
-- **Photos:** `app/for-sale/photos.ts`. Missing photos show as marked spots in
-  `npm run dev` only.
+- **Photos:** `public/sale/`. The three revenue cards show painted pictures
+  (`public/theme/`) until there are new photos; swap them in `STREAM_ART`.
 - **Pictures with text in them:** `public/sale/og-*.jpg` and `share-*.jpg`. If
   the price or headline changes, these need to be remade too.
 

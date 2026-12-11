@@ -2,7 +2,6 @@ import { data, Link, redirect, useActionData } from "react-router";
 import type { ActionFunctionArgs, MetaFunction } from "react-router";
 import { SITE_URL } from "~/data/site";
 import { InquiryForm, type InquiryResult } from "~/for-sale/components/InquiryForm";
-import { SalePhoto } from "~/for-sale/components/SalePhoto";
 import { ShareBar } from "~/for-sale/components/ShareBar";
 import { StickyCta } from "~/for-sale/components/StickyCta";
 import {
@@ -76,11 +75,18 @@ export async function action({ request, context }: ActionFunctionArgs) {
 
 const STREAM_COLOURS = {
   bar: "bg-barn text-white",
-  motel: "bg-wheat text-timber",
-  liquor: "bg-prairie text-white",
+  motel: "bg-prairie text-white",
+  liquor: "bg-wheat text-timber",
 };
 
-const H2 = "font-serif text-3xl font-bold leading-tight md:text-4xl md:leading-tight";
+/** Painted pictures until there are new photos to show here. */
+const STREAM_ART = {
+  bar: "/theme/bar.webp",
+  motel: "/theme/rooms.webp",
+  liquor: "/theme/liquor.webp",
+};
+
+const H2 = "font-display text-3xl leading-tight md:text-4xl md:leading-tight";
 
 export default function ForSale() {
   const { lang, t } = useSale();
@@ -95,7 +101,7 @@ export default function ForSale() {
             <p className="inline-block -rotate-2 rounded bg-barn px-3 py-1 text-lg font-bold">
               {t.forSale}
             </p>
-            <h1 className="mt-4 text-balance break-keep font-serif text-4xl font-bold leading-tight md:text-5xl md:leading-tight">
+            <h1 className="mt-4 text-balance break-keep font-display text-4xl leading-tight md:text-5xl md:leading-tight">
               {t.hero.heading}
             </h1>
             <p className="mt-4 text-lg leading-relaxed">{t.hero.intro}</p>
@@ -162,13 +168,20 @@ export default function ForSale() {
                 className="overflow-hidden rounded-md border border-timber/15 bg-wheat-pale"
               >
                 <h3
-                  className={`px-4 py-3 font-serif text-2xl font-bold ${
+                  className={`px-4 py-3 font-display text-2xl ${
                     STREAM_COLOURS[item.id]
                   }`}
                 >
                   {item.name}
                 </h3>
-                <SalePhoto name={item.id} alt={t.streams.photoAlts[item.id]} />
+                <img
+                  src={STREAM_ART[item.id]}
+                  alt=""
+                  width={800}
+                  height={560}
+                  loading="lazy"
+                  className="w-full"
+                />
                 <p className="p-4 text-lg">{item.detail}</p>
               </li>
             ))}
@@ -209,7 +222,14 @@ export default function ForSale() {
           <div>
             <h2 className={H2}>{t.location.heading}</h2>
             <p className="mb-6 mt-6 text-lg">{t.location.detail}</p>
-            <SalePhoto name="newFloor" alt={t.upgrades.photoAlt} />
+            <img
+              src="/sale/pool-table.webp"
+              alt={t.barPhotoAlt}
+              width={960}
+              height={540}
+              loading="lazy"
+              className="w-full rounded border-4 border-timber"
+            />
           </div>
         </div>
       </section>

@@ -2,11 +2,32 @@
 @tailwind components;
 @tailwind utilities;
 
-/*
- * Playfair Display and Inter are loaded as a stylesheet in `root.tsx`.
- * The previous @font-face here pointed `src:` at a Google Fonts CSS file
- * rather than a font binary, so the serif family never actually loaded.
- */
+/* Bevan only has one weight. Covering 400 to 700 stops browsers faking a bold. */
+@font-face {
+  font-family: "Bevan";
+  src: url("/fonts/bevan.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Libre Franklin";
+  src: url("/fonts/libre-franklin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Yellowtail";
+  src: url("/fonts/yellowtail.woff2") format("woff2");
+  font-display: swap;
+}
+
+/* Bold for the Chinese fonts that headings fall back to. */
+.font-display {
+  font-weight: 700;
+}
+
 
 :root {
   color-scheme: light;
@@ -31,5 +52,9 @@ html {
 }
 
 body {
-  @apply bg-white text-slate-900 antialiased;
+  @apply bg-wheat-pale text-timber antialiased;
+}
+
+.bg-wood {
+  background-size: 1100px auto;
 }

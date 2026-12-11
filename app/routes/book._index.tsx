@@ -34,15 +34,15 @@ const POLICIES = [
 
 export default function Book() {
   return (
-    <div className="min-h-screen bg-gray-50 px-4 py-12">
+    <div className="min-h-screen bg-timber bg-wood px-4 py-10">
       <div className="mx-auto max-w-3xl">
-        <div className="rounded-lg bg-white p-8 shadow-lg">
-          <h1 className="mb-8 text-center font-serif text-3xl text-slate-900">
+        <div className="rounded-lg bg-wheat-pale p-5 md:p-10">
+          <h1 className="mb-8 font-display text-4xl leading-tight">
             Book Your Stay
           </h1>
 
           <section className="mb-8">
-            <h2 className="mb-4 text-xl font-medium text-slate-900">
+            <h2 className="mb-4 font-display text-2xl">
               Our Rooms
             </h2>
             <div className="grid gap-4 md:grid-cols-2">
@@ -50,25 +50,38 @@ export default function Book() {
                 <div
                   key={room.slug}
                   id={room.slug}
-                  className="rounded-lg border border-slate-200 bg-slate-50 p-4"
+                  className="overflow-hidden rounded-md bg-white"
                 >
-                  <h3 className="font-medium text-slate-800">{room.name}</h3>
-                  <p className="mt-1 text-slate-600">
-                    Starting at {formatRate(room.price)}/night + tax
-                  </p>
+                  <img
+                    src={room.image}
+                    alt={room.imageAlt}
+                    width={1600}
+                    height={1066}
+                    loading="lazy"
+                    className="w-full"
+                  />
+                  <div className="p-4">
+                    <h3 className="text-lg font-bold">{room.name}</h3>
+                    <p>
+                      {room.beds}. Sleeps {room.occupancy}.
+                    </p>
+                    <p className="mt-1 font-bold text-barn">
+                      From {formatRate(room.price)} a night + tax
+                    </p>
+                  </div>
                 </div>
               ))}
             </div>
           </section>
 
-          <section className="mb-8 rounded-lg border border-slate-200 bg-slate-50 p-6">
-            <h2 className="mb-4 font-medium text-slate-900">
+          <section className="mb-8 border-t border-timber/20 pt-8">
+            <h2 className="mb-4 font-display text-2xl">
               Important Information
             </h2>
-            <ul className="space-y-3 text-slate-700">
+            <ul className="space-y-3">
               {POLICIES.map((policy) => (
                 <li key={policy} className="flex items-start">
-                  <span aria-hidden="true" className="mr-2 text-red-500">
+                  <span aria-hidden="true" className="mr-2 text-barn">
                     •
                   </span>
                   {policy}
@@ -77,17 +90,17 @@ export default function Book() {
             </ul>
           </section>
 
-          <div className="text-center">
-            <h2 className="mb-4 text-xl font-medium text-slate-900">
+          <div className="border-t border-timber/20 pt-8">
+            <h2 className="mb-4 font-display text-2xl">
               Ready to Book?
             </h2>
-            <p className="mb-6 text-slate-600">
+            <p className="mb-6">
               Call us directly to make your reservation. Our friendly staff is
               ready to assist you.
             </p>
             <a
               href={`tel:${BUSINESS.telephone}`}
-              className="inline-flex items-center gap-2 rounded-md bg-slate-900 px-8 py-3 text-white transition-colors hover:bg-slate-800"
+              className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-md bg-barn px-6 text-lg font-bold text-white hover:bg-barn-dark"
             >
               <Phone size={20} aria-hidden="true" />
               Call to Book: {BUSINESS.telephoneDisplay}

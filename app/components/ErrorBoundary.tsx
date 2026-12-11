@@ -22,16 +22,16 @@ export default function ErrorBoundary() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gray-50 p-4">
+    <div className="flex min-h-screen items-center justify-center bg-timber bg-wood p-4">
       <div className="w-full max-w-md text-center">
-        <div className="space-y-6 rounded-lg bg-white p-8 shadow-xl">
-          <p className="font-mono text-sm tracking-widest text-slate-400">
+        <div className="space-y-6 rounded-lg bg-wheat-pale p-8 shadow-xl">
+          <p className="font-mono text-sm tracking-widest text-timber-soft">
             ERROR {status}
           </p>
-          <h1 className="font-serif text-4xl text-slate-900">{heading}</h1>
-          <p className="text-lg text-slate-600">{detail}</p>
+          <h1 className="font-display text-4xl text-timber">{heading}</h1>
+          <p className="text-lg text-timber">{detail}</p>
           <nav aria-label="Helpful links">
-            <ul className="flex flex-wrap justify-center gap-4 pt-2 text-slate-900">
+            <ul className="flex flex-wrap justify-center gap-4 pt-2 text-timber">
               <li>
                 <Link to="/book" className="underline hover:no-underline">
                   Rooms &amp; Rates
@@ -44,7 +44,7 @@ export default function ErrorBoundary() {
               </li>
               <li>
                 <Link to="/events" className="underline hover:no-underline">
-                  Events
+                  Bar &amp; Events
                 </Link>
               </li>
             </ul>
@@ -52,7 +52,7 @@ export default function ErrorBoundary() {
           <div className="pt-2">
             <Link
               to="/"
-              className="inline-block rounded-lg bg-slate-900 px-6 py-3 text-white transition-colors duration-300 hover:bg-slate-800"
+              className="inline-block rounded-md bg-barn px-6 py-3 font-bold text-white hover:bg-barn-dark"
             >
               Return Home
             </Link>

@@ -34,14 +34,14 @@ export type SaleContent = {
     heading: string;
     intro: string;
     items: { id: "bar" | "motel" | "liquor"; name: string; detail: string }[];
-    photoAlts: Record<"bar" | "motel" | "liquor", string>;
   };
   deal: {
     heading: string;
     intro: string;
     terms: { label: string; value: string }[];
   };
-  upgrades: { heading: string; items: string[]; photoAlt: string };
+  upgrades: { heading: string; items: string[] };
+  barPhotoAlt: string;
   location: { heading: string; detail: string };
   buyers: { heading: string; items: { name: string; detail: string }[] };
   steps: { heading: string; items: string[] };

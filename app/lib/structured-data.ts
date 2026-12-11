@@ -111,7 +111,7 @@ export function lodgingBusiness() {
     currenciesAccepted: BUSINESS.currenciesAccepted,
     paymentAccepted: BUSINESS.paymentAccepted,
     image: [`${SITE_URL}/cover.webp`, `${SITE_URL}/og-image.jpg`],
-    logo: `${SITE_URL}/logo-dark.webp`,
+    logo: `${SITE_URL}/logo.png`,
     address: postalAddress(),
     geo: geoCoordinates(),
     hasMap: `https://www.google.com/maps/search/?api=1&query=${BUSINESS.geo.latitude},${BUSINESS.geo.longitude}`,
