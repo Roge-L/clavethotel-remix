@@ -34,18 +34,21 @@ const DOORS = [
     name: "Rooms",
     detail: `Clean rooms from ${formatRate(LOWEST_RATE)} a night`,
     art: "/theme/rooms.webp",
+    colour: "bg-prairie text-white",
   },
   {
     to: "/events",
     name: "Bar",
     detail: "Cold drinks, pool, VLTs and a patio",
     art: "/theme/bar.webp",
+    colour: "bg-barn text-white",
   },
   {
     to: "/liquor-store",
     name: "Liquor Store",
     detail: "On site, open Monday to Saturday",
     art: "/theme/liquor.webp",
+    colour: "bg-wheat text-timber",
   },
 ];
 
@@ -90,20 +93,20 @@ export default function Index() {
             <li key={door.to}>
               <Link
                 to={door.to}
-                className="block h-full overflow-hidden rounded-md border border-timber/10 bg-white text-center hover:border-wheat"
+                className={`block h-full overflow-hidden rounded-md shadow-lg transition-transform hover:-translate-y-1 ${door.colour}`}
               >
                 <img
                   src={door.art}
                   alt=""
                   width={800}
                   height={560}
-                  className="mx-auto w-3/5 md:w-full"
+                  className="w-full"
                 />
-                <span className="block px-5 pb-8">
+                <span className="block px-6 pb-6 pt-1">
                   <span className="block font-display text-2xl">
                     {door.name}
                   </span>
-                  <span className="mt-1 block text-timber-soft">{door.detail}</span>
+                  <span className="mt-1 block">{door.detail}</span>
                 </span>
               </Link>
             </li>

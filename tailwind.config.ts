@@ -11,16 +11,16 @@ export default {
       backdropBrightness: {
         65: "0.65",
       },
-      // A quiet prairie palette.
+      // Calm pages; the posters carry the bright colour.
       colors: {
-        barn: { DEFAULT: "#8c2f26", dark: "#74261f" },
-        wheat: { DEFAULT: "#d9b878", pale: "#faf6ee" },
-        prairie: { DEFAULT: "#2f4a63", dark: "#253b50" },
+        barn: { DEFAULT: "#ab2a20", dark: "#8a2019" },
+        wheat: { DEFAULT: "#ecb444", pale: "#faf6ee" },
+        prairie: { DEFAULT: "#1f4b85", dark: "#183b69" },
         timber: { DEFAULT: "#2b211a", soft: "#6b5d50" },
       },
       backgroundImage: {
         // The dark wash keeps the grain in the background.
-        wood: "linear-gradient(rgb(38 28 22 / 0.72), rgb(38 28 22 / 0.72)), url('/theme/wood.webp')",
+        wood: "linear-gradient(rgb(38 28 22 / 0.55), rgb(38 28 22 / 0.55)), url('/theme/wood.webp')",
       },
       fontFamily: {
         sans: [

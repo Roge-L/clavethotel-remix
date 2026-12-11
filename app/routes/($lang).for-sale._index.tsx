@@ -73,7 +73,13 @@ export async function action({ request, context }: ActionFunctionArgs) {
   return thankYou;
 }
 
-/** Drawings until there are new photos to show here. */
+const STREAM_COLOURS = {
+  bar: "bg-barn text-white",
+  motel: "bg-prairie text-white",
+  liquor: "bg-wheat text-timber",
+};
+
+/** Posters until there are new photos to show here. */
 const STREAM_ART = {
   bar: "/theme/bar.webp",
   motel: "/theme/rooms.webp",
@@ -135,7 +141,7 @@ export default function ForSale() {
             {t.numbers.items.map((item) => (
               <div
                 key={item.label}
-                className="flex flex-col-reverse justify-end border-t border-wheat pt-3"
+                className="flex flex-col-reverse justify-end border-t-2 border-wheat pt-3"
               >
                 <dt className="text-lg">{item.label}</dt>
                 <dd className="font-display text-4xl text-prairie">
@@ -159,10 +165,10 @@ export default function ForSale() {
             {t.streams.items.map((item) => (
               <li
                 key={item.id}
-                className="overflow-hidden rounded-md border border-timber/10"
+                className={`overflow-hidden rounded-md shadow-lg ${STREAM_COLOURS[item.id]}`}
               >
                 <h3
-                  className="px-4 pt-5 text-center font-display text-2xl"
+                  className="px-5 pt-5 font-display text-2xl"
                 >
                   {item.name}
                 </h3>
@@ -174,7 +180,7 @@ export default function ForSale() {
                   loading="lazy"
                   className="w-full"
                 />
-                <p className="px-5 pb-6 text-center text-lg">{item.detail}</p>
+                <p className="px-5 pb-6 text-lg">{item.detail}</p>
               </li>
             ))}
           </ul>

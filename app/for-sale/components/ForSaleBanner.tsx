@@ -6,7 +6,7 @@ export function ForSaleBanner() {
   return (
     <aside
       aria-label="Business for sale"
-      className="flex flex-wrap items-center justify-center gap-x-4 border-b border-white/15 bg-timber px-2 py-1 text-sm text-wheat sm:gap-x-6 sm:text-base"
+      className="flex flex-wrap items-center justify-center gap-x-4 bg-wheat px-2 py-1 text-sm font-semibold text-timber sm:gap-x-6 sm:text-base"
     >
       <Link
         to={salePath("en")}

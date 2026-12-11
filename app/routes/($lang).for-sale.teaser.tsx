@@ -59,9 +59,9 @@ export default function Teaser() {
       </div>
 
       <article className="teaser-sheet mx-auto flex max-w-[8.5in] flex-col bg-white shadow-lg">
-        <header className="teaser-wood flex flex-col gap-4 bg-timber bg-wood p-6 text-white sm:flex-row sm:items-center sm:justify-between">
+        <header className="flex flex-col gap-4 bg-barn p-6 text-white sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="inline-block rounded bg-barn px-2 py-0.5 font-bold">
+            <p className="inline-block rounded bg-wheat px-2 py-0.5 font-bold text-timber">
               {t.forSale}
             </p>
             <h1 className="mt-2 text-balance font-display text-3xl leading-tight">
