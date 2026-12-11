@@ -31,6 +31,14 @@ pages_build_output_dir = "./build/client"
 # database_name = "my-database"
 # database_id = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
 
+# Copies of the /for-sale inquiries. Create it once, put its id below, uncomment:
+#   npx wrangler d1 create clavet-inquiries
+#   npx wrangler d1 migrations apply clavet-inquiries --remote
+# [[d1_databases]]
+# binding = "INQUIRIES_DB"
+# database_name = "clavet-inquiries"
+# database_id = ""
+
 # Bind a Durable Object. Durable objects are a scale-to-zero compute primitive based on the actor model.
 # Durable Objects can live for as long as needed. Use these when you need a long-running "server", such as in realtime apps.
 # Docs: https://developers.cloudflare.com/workers/runtime-apis/durable-objects

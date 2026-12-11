@@ -1,4 +1,5 @@
 import { SITE_URL } from "~/data/site";
+import { LANGS, salePath } from "~/for-sale/content";
 
 type SitemapEntry = {
   path: string;
@@ -11,6 +12,13 @@ const PAGES: SitemapEntry[] = [
   { path: "/book", changefreq: "weekly", priority: "0.9" },
   { path: "/dining", changefreq: "weekly", priority: "0.8" },
   { path: "/events", changefreq: "monthly", priority: "0.7" },
+  ...LANGS.map(
+    (lang): SitemapEntry => ({
+      path: salePath(lang),
+      changefreq: "weekly",
+      priority: "0.8",
+    })
+  ),
 ];
 
 function escapeXml(value: string): string {

@@ -4,4 +4,7 @@ interface Env {
   RESEND_API_KEY: any;
   SUPABASE_ANON_KEY: any;
   SUPABASE_URL: any;
+  /** Optional: the sale inquiry form works without them, see README. */
+  INQUIRIES_DB?: D1Database;
+  SALE_INQUIRY_BCC?: string;
 }

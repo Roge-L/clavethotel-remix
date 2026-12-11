@@ -30,9 +30,38 @@ npm run preview     # build, then serve with wrangler
 npm run deploy      # build + wrangler pages deploy
 ```
 
+## Sale pages
+
+`/for-sale` and `/for-sale/teaser` (print it to PDF) market the business.
+Chinese is the same under `/zh`. They have their own header and footer.
+
+- **Text:** `app/for-sale/content/`, one file per language. To add a language,
+  add a file and list it in `index.ts`.
+- **Photos:** `app/for-sale/photos.ts`. Missing photos show as marked spots in
+  `npm run dev` only.
+- **Pictures with text in them:** `public/sale/og-*.jpg` and `share-*.jpg`. If
+  the price or headline changes, these need to be remade too.
+
+### Where inquiries go
+
+Each one is saved to a Cloudflare D1 database, then emailed to
+`management@clavethotel.com` with a blind copy to a private inbox. Before the
+first deploy:
+
+1. Follow the D1 steps in `wrangler.toml`.
+2. Add the private inbox:
+   `npx wrangler pages secret put SALE_INQUIRY_BCC --project-name <project>`
+
+Without step 1 no copy is kept; without step 2 only management@ gets the email.
+To see every inquiry (`emailed = 0` means the email failed):
+
+```sh
+npx wrangler d1 execute clavet-inquiries --remote --command "SELECT * FROM sale_inquiries"
+```
+
 ## Pages
 
-`/` · `/dining` · `/events` · `/book` (plus `/book/success`). Room rates render
+`/` · `/dining` · `/events` · `/book` (plus `/book/success`) · `/for-sale`. Room rates render
 on both the home page and `/book` from the same data.
 
 ## SEO

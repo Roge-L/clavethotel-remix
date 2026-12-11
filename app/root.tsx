@@ -12,6 +12,8 @@ import { Footer } from "~/components/layout/Footer";
 import Navigation from "~/components/layout/Navigation";
 import ErrorBoundary from "~/components/ErrorBoundary";
 import { BUSINESS } from "~/data/site";
+import { ForSaleBanner } from "~/for-sale/components/ForSaleBanner";
+import { getContent, saleLangFromPath } from "~/for-sale/content";
 import { buildMeta } from "~/lib/seo";
 import { siteGraph } from "~/lib/structured-data";
 
@@ -64,9 +66,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const error = useRouteError();
   const location = useLocation();
   const isHomePage = location.pathname === "/";
+  // The sale pages have their own header, footer and language.
+  const saleLang = saleLangFromPath(location.pathname);
 
   return (
-    <html lang="en-CA">
+    <html lang={saleLang ? getContent(saleLang).htmlLang : "en-CA"}>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -89,10 +93,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
           `meta` replaces the root's, which would drop the business graph from
           every page that defines its own title.
         */}
-        <JsonLd data={siteGraph()} />
+        {saleLang ? null : <JsonLd data={siteGraph()} />}
       </head>
       <body>
-        {error ? (
+        {error || saleLang ? (
           children
         ) : (
           <>
@@ -102,6 +106,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             >
               Skip to main content
             </a>
+            {isHomePage ? <ForSaleBanner /> : null}
             <Navigation />
             <main id="main" className={isHomePage ? "" : "pt-20"}>
               {children}

@@ -11,6 +11,16 @@ export default {
       backdropBrightness: {
         65: "0.65",
       },
+      // The sale pages (app/for-sale).
+      colors: {
+        barn: { DEFAULT: "#b3271e", dark: "#8f1d16" },
+        wheat: { DEFAULT: "#f4bd3a", pale: "#fdf6e7" },
+        prairie: { DEFAULT: "#1d4f91", dark: "#163d70" },
+        timber: { DEFAULT: "#2e1a0f", soft: "#5d4432" },
+      },
+      backgroundImage: {
+        wood: "url('/sale/wood.webp')",
+      },
       fontFamily: {
         sans: [
           '"Inter"',

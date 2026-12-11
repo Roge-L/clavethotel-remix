@@ -9,6 +9,11 @@ export type SeoInput = {
   /** Path only, e.g. `/dining`. Leading slash required. */
   pathname: string;
   image?: string;
+  imageAlt?: string;
+  /** Open Graph locale, e.g. `zh_CN`. */
+  locale?: string;
+  /** The same page in other languages, for hreflang. */
+  alternates?: { hrefLang: string; pathname: string }[];
   /** `website` for landing pages, `article` for blog posts. */
   type?: "website" | "article";
   /** Set on pages that shouldn't be indexed (thank-you pages, etc). */
@@ -36,6 +41,9 @@ export function buildMeta({
   description,
   pathname,
   image = DEFAULT_OG_IMAGE,
+  imageAlt = `${BUSINESS.name}, ${BUSINESS.address.locality}, ${BUSINESS.address.regionName}`,
+  locale = "en_CA",
+  alternates = [],
   type = "website",
   noIndex = false,
   publishedTime,
@@ -58,8 +66,8 @@ export function buildMeta({
     { property: "og:image", content: image },
     { property: "og:image:width", content: "1200" },
     { property: "og:image:height", content: "630" },
-    { property: "og:image:alt", content: `${BUSINESS.name}, ${BUSINESS.address.locality}, ${BUSINESS.address.regionName}` },
-    { property: "og:locale", content: "en_CA" },
+    { property: "og:image:alt", content: imageAlt },
+    { property: "og:locale", content: locale },
 
     { name: "twitter:card", content: "summary_large_image" },
     { name: "twitter:title", content: fullTitle },
@@ -67,6 +75,14 @@ export function buildMeta({
     { name: "twitter:image", content: image },
   ];
 
+  for (const { hrefLang, pathname: alternate } of alternates) {
+    tags.push({
+      tagName: "link",
+      rel: "alternate",
+      hrefLang,
+      href: canonicalUrl(alternate),
+    });
+  }
   if (publishedTime) {
     tags.push({ property: "article:published_time", content: publishedTime });
   }

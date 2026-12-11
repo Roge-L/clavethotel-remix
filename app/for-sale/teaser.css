@@ -1,0 +1,25 @@
+/* The teaser prints on exactly one Letter page, edge to edge. */
+@page {
+  size: letter portrait;
+  margin: 0;
+}
+
+@media print {
+  .teaser-sheet {
+    width: 8.5in;
+    /* A hair under 11in: rounding must not push a blank second page. */
+    height: 10.98in;
+    overflow: hidden;
+    box-shadow: none;
+    font-size: 11pt;
+    /* Keep the wood and the colours; browsers drop backgrounds by default. */
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+@media screen and (min-width: 816px) {
+  .teaser-sheet {
+    min-height: 11in;
+  }
+}

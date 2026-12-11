@@ -1,2 +1,4 @@
 # Copy to .dev.vars for local development. Never commit the real values.
 RESEND_API_KEY=""
+# Private inbox that also gets sale inquiries from /for-sale.
+SALE_INQUIRY_BCC=""
