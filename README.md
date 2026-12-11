@@ -44,15 +44,9 @@ Chinese is the same under `/zh`. They have their own header and footer.
 
 ### Where inquiries go
 
-Each one is saved to a Cloudflare D1 database, then emailed to a
-private inbox. Before the
-first deploy:
+Each one is saved to the Cloudflare D1 database `clavet-inquiries`, then emailed
+to the address in the Pages secret `SALE_INQUIRY_TO`.
 
-1. Follow the D1 steps in `wrangler.toml`.
-2. Add the private inbox:
-   `npx wrangler pages secret put SALE_INQUIRY_TO --project-name <project>`
-
-Without step 1 no copy is kept; without step 2 no email is sent.
 To see every inquiry (`emailed = 0` means the email failed):
 
 ```sh
