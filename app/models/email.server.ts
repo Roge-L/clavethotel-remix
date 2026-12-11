@@ -1,6 +1,5 @@
 import { Resend } from "resend";
 import type { AppLoadContext } from "react-router";
-import { BUSINESS } from "~/data/site";
 import { getContent, type Lang } from "~/for-sale/content";
 import type { Inquiry } from "~/for-sale/inquiry";
 
@@ -84,17 +83,16 @@ export async function sendInquiryEmail(
 ) {
   const resend = getResendClient(context);
   const label = getContent("en").form;
-  const ownerInbox = context.cloudflare.env.SALE_INQUIRY_BCC;
+  // Private: buyers' details must not reach the shared management@ inbox.
+  const inbox = context.cloudflare.env.SALE_INQUIRY_TO;
 
-  if (!ownerInbox) {
-    console.error("SALE_INQUIRY_BCC is not set: only management@ gets this");
+  if (!inbox) {
+    throw new Error("SALE_INQUIRY_TO is not set");
   }
 
   const { error } = await resend.emails.send({
     from: "Clavet Motor Inn Sale <book@clavethotel.com>",
-    to: [BUSINESS.email],
-    // Blind copy, so the private address isn't shown in the shared inbox.
-    bcc: ownerInbox ? [ownerInbox] : undefined,
+    to: [inbox],
     replyTo: inquiry.email,
     subject: `Sale inquiry: ${inquiry.name.replace(/\s+/g, " ")}`,
     html: [

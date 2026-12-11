@@ -6,5 +6,5 @@ interface Env {
   SUPABASE_URL: any;
   /** Optional: the sale inquiry form works without them, see README. */
   INQUIRIES_DB?: D1Database;
-  SALE_INQUIRY_BCC?: string;
+  SALE_INQUIRY_TO?: string;
 }
